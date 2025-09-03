@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShipMate Manufacturing - Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #002244;
+      position: fixed;
+      top: 80px;
+      bottom: 0;
+      left: 0;
+      color: white;
+      padding-top: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #004488;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      margin-top: 80px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      flex: 1 1 250px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShipMate Manufacturing</h1>
+    <p>Ship Material Manufacturing Startup - Internal Dashboard</p>
+  </header>
+
+  <nav class="sidebar">
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('products')">Products</a>
+    <a href="#" onclick="showSection('orders')">Orders</a>
+    <a href="#" onclick="showSection('about')">About</a>
+  </nav>
+
+  <main class="main">
+    <section id="home" class="active">
+      <h2>Dashboard Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Total Orders</h3>
+          <p>152</p>
+        </div>
+        <div class="card">
+          <h3>In Production</h3>
+          <p>37</p>
+        </div>
+        <div class="card">
+          <h3>Materials Ready</h3>
+          <p>89</p>
+        </div>
+        <div class="card">
+          <h3>Shipped</h3>
+          <p>26</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2>Our Products</h2>
+      <ul>
+        <li>Steel Hull Panels</li>
+        <li>Corrosion-Resistant Alloys</li>
+        <li>Marine Fasteners & Bolts</li>
+        <li>Ship Deck Sheets</li>
+        <li>Waterproof Coatings</li>
+      </ul>
+    </section>
+
+    <section id="orders">
+      <h2>Recent Orders</h2>
+      <table border="1" cellpadding="10" cellspacing="0" style="background:white; width:100%;">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Client</th>
+            <th>Product</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#1001</td>
+            <td>Oceanic Corp</td>
+            <td>Steel Hull Panels</td>
+            <td>In Production</td>
+          </tr>
+          <tr>
+            <td>#1002</td>
+            <td>Neptune Shipyards</td>
+            <td>Marine Fasteners</td>
+            <td>Shipped</td>
+          </tr>
+          <tr>
+            <td>#1003</td>
+            <td>Atlantic Marine</td>
+            <td>Deck Sheets</td>
+            <td>Pending</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+        ShipMate Manufacturing is a cutting-edge startup dedicated to producing high-quality, durable, and
+        innovative shipbuilding materials. We partner with global shipyards to deliver custom-engineered components 
+        for modern marine construction.
+      </p>
+      <p>
+        Our mission is to enhance the safety, efficiency, and sustainability of marine vessels worldwide through
+        smart material science and precision manufacturing.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2025 ShipMate Manufacturing. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll("main section").forEach(sec => {
+        sec.classList.remove("active");
+      });
+      document.getElementById(sectionId).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
